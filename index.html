@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1e293b">
+  <title>GymTrack PWA</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+</head>
+<body>
+
+  <header>
+    <h1>💪 GymTrack</h1>
+    <span id="status-badge" class="online">En línea</span>
+  </header>
+
+  <main>
+    <!-- SECCIÓN 1: INICIO -->
+    <section id="sec-inicio" class="pantalla activa">
+      <h2>Bienvenido a tu entrenamiento</h2>
+      <p>Registra tus series, pesos y consulta rutinas rápidas incluso dentro del gimnasio sin señal.</p>
+      <div class="card">
+        <h3>Resumen rápido</h3>
+        <p>Ejercicios registrados hoy: <strong id="contador-ejercicios">0</strong></p>
+      </div>
+      <button class="btn-primario" onclick="cambiarPantalla('sec-registro')">Ir a registrar serie</button>
+    </section>
+
+    <!-- SECCIÓN 2: ACCIONES DEL USUARIO (Registro con localStorage) -->
+    <section id="sec-registro" class="pantalla">
+      <h2>Registrar Ejercicio</h2>
+      <form id="form-ejercicio">
+        <input type="text" id="nombre-ejercicio" placeholder="Ej. Press de banca" required>
+        <input type="number" id="peso-ejercicio" placeholder="Peso (kg)" step="0.5" required>
+        <input type="number" id="reps-ejercicio" placeholder="Repeticiones" required>
+        <button type="submit" class="btn-primario">Guardar Serie</button>
+      </form>
+
+      <h3>Historial guardado</h3>
+      <ul id="lista-ejercicios"></ul>
+    </section>
+
+    <!-- SECCIÓN 3: INFORMACIÓN / RUTINAS -->
+    <section id="sec-info" class="pantalla">
+      <h2>Rutina Base Sugerida</h2>
+      <div class="card">
+        <h3>Día de Empuje (Pecho/Hombro/Tríceps)</h3>
+        <ul>
+          <li>Press de banca: 4 x 8-10</li>
+          <li>Press militar: 3 x 10</li>
+          <li>Elevaciones laterales: 4 x 12</li>
+          <li>Fondos o extensión en polea: 3 x 12</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Día de Tirón (Espalda/Bíceps)</h3>
+        <ul>
+          <li>Jalón al pecho: 4 x 10</li>
+          <li>Remo con barra: 3 x 8-10</li>
+          <li>Face pulls: 3 x 15</li>
+          <li>Curl con mancuernas: 3 x 12</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- Barra de navegación inferior tipo App móvil -->
+  <nav class="bottom-nav">
+    <button onclick="cambiarPantalla('sec-inicio')">🏠 Inicio</button>
+    <button onclick="cambiarPantalla('sec-registro')">🏋️ Registro</button>
+    <button onclick="cambiarPantalla('sec-info')">📋 Rutinas</button>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>

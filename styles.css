@@ -1,0 +1,181 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+  background: #0f172a;
+  color: #f8fafc;
+  padding-bottom: 75px;
+  line-height: 1.5;
+}
+
+header {
+  background: #1e293b;
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #334155;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+header h1 {
+  font-size: 1.3rem;
+}
+
+#status-badge {
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 12px;
+  background: #16a34a;
+  color: #ffffff;
+}
+
+#status-badge.offline {
+  background: #dc2626;
+}
+
+main {
+  padding: 20px;
+  max-width: 600px;
+  margin: auto;
+}
+
+.pantalla {
+  display: none;
+  animation: fadeIn 0.2s ease-in-out;
+}
+
+.pantalla.activa {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h2 {
+  margin-bottom: 15px;
+  color: #38bdf8;
+  font-size: 1.4rem;
+}
+
+h3 {
+  margin-bottom: 10px;
+  color: #e2e8f0;
+  font-size: 1.1rem;
+}
+
+.card {
+  background: #1e293b;
+  padding: 16px;
+  border-radius: 12px;
+  margin: 15px 0;
+  border: 1px solid #334155;
+}
+
+.card ul {
+  padding-left: 18px;
+  list-style: disc;
+  color: #cbd5e1;
+}
+
+.card li {
+  margin-bottom: 6px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+input {
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid #334155;
+  background: #1e293b;
+  color: white;
+  font-size: 1rem;
+}
+
+input:focus {
+  outline: none;
+  border-color: #38bdf8;
+}
+
+.btn-primario {
+  background: #0284c7;
+  color: white;
+  border: none;
+  padding: 13px 18px;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  width: 100%;
+  transition: background 0.2s;
+}
+
+.btn-primario:hover {
+  background: #0369a1;
+}
+
+#lista-ejercicios {
+  list-style: none;
+}
+
+#lista-ejercicios li {
+  background: #1e293b;
+  padding: 12px 15px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid #334155;
+}
+
+.btn-borrar {
+  background: #ef4444;
+  color: white;
+  border: none;
+  padding: 6px 11px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #1e293b;
+  display: flex;
+  justify-content: space-around;
+  padding: 12px 0;
+  border-top: 1px solid #334155;
+}
+
+.bottom-nav button {
+  background: none;
+  border: none;
+  color: #f8fafc;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 4px 12px;
+}
+
+.bottom-nav button:hover {
+  color: #38bdf8;
+}
